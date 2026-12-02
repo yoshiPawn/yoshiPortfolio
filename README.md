@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CREATIVE ARCHIVE
 
-## Getting Started
+yoshi_pawn のポートフォリオサイト。Next.js（App Router）/ TypeScript / Tailwind CSS / Motion / Lucide React。
 
-First, run the development server:
+## 開発
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # 本番ビルド
+npm run start   # 本番ビルドの確認
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+> 開発サーバーで変更が反映されないときは、一度 `npm run dev` を止めて再起動してください
+> （日本語を含むフォルダパスでは、ファイル変更の検知が遅れることがあります）。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 内容の更新場所
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| 内容 | ファイル |
+| --- | --- |
+| 作品（追加・修正） | `src/data/works.ts` |
+| プロフィール・スキル・目標・連絡先 | `src/data/profile.ts` |
+| サイト名・キャッチコピー・ナビ | `src/data/site.ts` |
+| 色・フォント・質感 | `src/app/globals.css`（`@theme`） |
 
-## Learn More
+### 作品を追加する
 
-To learn more about Next.js, take a look at the following resources:
+1. 画像を `public/images/<games|blender|process>/<slug>/` に置く
+2. `src/data/works.ts` の `works` 配列にオブジェクトを追加する
+3. 一覧・詳細ページ・サイトマップに自動で反映されます（HOME に出すには `featured: true`）
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+未確定の情報は `null` または `[]` のままにしてください。詳細ページの「未登録データ」欄に表示され、架空の情報は表示されません。
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 連絡先を公開する
 
-## Deploy on Vercel
+`src/data/profile.ts` の `contactChannels` で `value` と `href` を設定します（例：`href: "mailto:..."`）。
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 動画
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`public/videos/` に **MP4（H.264）** で置き、作品の `videos` に登録します。`.mov` はブラウザによって再生できないため変換してください。
+
+## 公開時の設定
+
+- 環境変数 `NEXT_PUBLIC_SITE_URL` に本番 URL を設定（OGP・サイトマップ・canonical に使用）
+- Vercel などの Node.js 対応ホスティングを想定（`src/proxy.ts` が存在しない作品 URL に 404 を返します）
+
+## 構成
+
+```
+src/
+  app/            ページ（/, /works, /works/[slug], /about, /contact, 404, OGP, sitemap, robots）
+  components/
+    layout/       フッター、ページ見出し、ページ遷移、Motion 設定
+    navigation/   ヘッダー・モバイルメニュー
+    home/ works/ about/ contact/   各ページの部品
+    ui/           Frame・Reveal・SectionHeading・ButtonLink・ArchiveImage・Tag
+  data/           works.ts / profile.ts / site.ts（一元管理）
+  lib/            データ取得・メタデータ・アニメーション設定
+  types/          型定義
+public/images, public/videos
+```
