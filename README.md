@@ -42,7 +42,7 @@ npm run lint
 
 ## 公開時の設定
 
-- 環境変数 `NEXT_PUBLIC_SITE_URL` に本番 URL を設定（OGP・サイトマップ・canonical に使用）
+- Vercel では本番 URL を自動で使用します（OGP・サイトマップ・canonical）。独自ドメインを使う場合は、環境変数 `NEXT_PUBLIC_SITE_URL` にその URL を設定してください
 - Vercel などの Node.js 対応ホスティングを想定（`src/proxy.ts` が存在しない作品 URL に 404 を返します）
 
 ## 構成

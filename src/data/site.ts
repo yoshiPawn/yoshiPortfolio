@@ -1,5 +1,18 @@
 import type { NavItem } from "@/types";
 
+/**
+ * Public URL of the site, resolved in this order:
+ *  1. NEXT_PUBLIC_SITE_URL — set this when a custom domain is used
+ *  2. VERCEL_PROJECT_PRODUCTION_URL — provided automatically by Vercel (no protocol)
+ *  3. localhost for local development
+ * Only server-side code (metadata, sitemap, robots) reads this value.
+ */
+function resolveSiteUrl(): string {
+  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  return "http://localhost:3000";
+}
+
 /* ==========================================================================
    Site-wide settings. Edit here to change titles, copy and navigation.
    ========================================================================== */
@@ -7,8 +20,7 @@ import type { NavItem } from "@/types";
 export const site = {
   name: "CREATIVE ARCHIVE",
   author: "yoshi_pawn",
-  /** Set NEXT_PUBLIC_SITE_URL in the hosting environment once the domain is decided. */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: resolveSiteUrl(),
   tagline: "Creating Worlds Through Code and Design.",
   taglineJa: "技術とデザインで、世界を創り出す。",
   description:
