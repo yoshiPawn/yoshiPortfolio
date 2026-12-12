@@ -25,22 +25,22 @@ export function DetailHero({ work }: { work: Work }) {
     <section aria-labelledby="work-title" className="surface-holo relative overflow-hidden text-holo-text">
       <div className="mx-auto max-w-7xl px-5 pb-14 pt-8 md:px-10 md:pb-20 md:pt-10">
         {/* Top bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-cyan/20 pb-4">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-aqua/20 pb-4">
           <Link
             href="/works"
-            className="group inline-flex min-h-11 items-center gap-2 text-label text-holo-dim transition-colors hover:text-cyan"
+            className="group inline-flex min-h-11 items-center gap-2 text-label text-holo-dim transition-colors hover:text-aqua"
           >
             <ArrowLeft aria-hidden className="size-3.5 transition-transform group-hover:-translate-x-1" strokeWidth={1.25} />
             BACK TO WORKS
           </Link>
           <p className="text-label text-holo-dim">
-            {mode.label} <span className="text-cyan/50">{"//"}</span> {work.id}
+            {mode.label} <span className="text-aqua/50">{"//"}</span> {work.id}
           </p>
         </div>
 
         {/* Title */}
         <div className="mt-10 md:mt-14">
-          <p className="text-label text-cyan">
+          <p className="text-label text-aqua">
             {category.label} — {mode.labelJa}
           </p>
           <h1 id="work-title" className="text-display mt-4 text-4xl text-holo-text md:text-6xl">
@@ -49,7 +49,7 @@ export function DetailHero({ work }: { work: Work }) {
           {work.titleJa && (
             <p className="mt-3 font-mincho text-base tracking-[0.2em] text-holo-dim">
               {work.titleJa}
-              {work.provisionalTitle && <span className="ml-3 font-mono text-[0.625rem] tracking-[0.18em] text-cyan/70">[ 仮題 ]</span>}
+              {work.provisionalTitle && <span className="ml-3 font-mono text-[0.625rem] tracking-[0.18em] text-aqua/70">[ 仮題 ]</span>}
             </p>
           )}
         </div>
@@ -79,7 +79,7 @@ export function DetailHero({ work }: { work: Work }) {
                     preload
                   />
                 </div>
-                <figcaption className="flex items-center justify-between border-t border-cyan/15 px-2 pt-2 font-mono text-[0.625rem] tracking-[0.18em] text-holo-dim">
+                <figcaption className="flex items-center justify-between border-t border-aqua/15 px-2 pt-2 font-mono text-[0.625rem] tracking-[0.18em] text-holo-dim">
                   <span>FIG. MAIN</span>
                   <span>{work.software.join(" / ").toUpperCase()}</span>
                 </figcaption>
@@ -102,7 +102,7 @@ export function DetailHero({ work }: { work: Work }) {
                 <ul className="space-y-1.5 text-sm">
                   {work.roles.map((r) => (
                     <li key={r} className="flex items-center gap-2">
-                      <span aria-hidden className="size-1 rotate-45 bg-cyan/70" />
+                      <span aria-hidden className="size-1 rotate-45 bg-aqua/70" />
                       {r}
                     </li>
                   ))}
@@ -116,7 +116,7 @@ export function DetailHero({ work }: { work: Work }) {
 
         {/* Techniques strip */}
         {work.techniques.length > 0 && (
-          <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-cyan/15 pt-5">
+          <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-aqua/15 pt-5">
             <span className="text-label mr-2 text-holo-dim">TECHNIQUES</span>
             {work.techniques.map((t) => (
               <Tag key={t} tone="holo">

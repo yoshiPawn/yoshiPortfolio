@@ -11,11 +11,11 @@ type ButtonLinkProps = {
 
 const variants = {
   outline:
-    "border-charcoal text-charcoal hover:bg-charcoal hover:text-ivory",
+    "border-indigo text-ink hover:bg-indigo hover:text-surface",
   solid:
-    "border-charcoal bg-charcoal text-ivory hover:bg-transparent hover:text-charcoal",
+    "border-indigo bg-indigo text-surface hover:bg-transparent hover:text-ink",
   holo:
-    "border-cyan/60 text-cyan hover:bg-cyan hover:text-holo-deep",
+    "border-aqua/60 text-aqua hover:bg-aqua hover:text-holo-deep",
 };
 
 /** Hairline button. Inverts colour on hover. */

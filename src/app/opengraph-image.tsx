@@ -13,7 +13,7 @@ export default function OpengraphImage() {
         position: "absolute",
         width: 28,
         height: 28,
-        borderColor: "#34332f",
+        borderColor: "#1a1292",
         borderStyle: "solid",
         borderWidth: 0,
         ...("top" in pos ? { borderTopWidth: 2 } : { borderBottomWidth: 2 }),
@@ -29,7 +29,7 @@ export default function OpengraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          background: "#eae7dc",
+          background: "#eef3fb",
           padding: 48,
         }}
       >
@@ -40,25 +40,25 @@ export default function OpengraphImage() {
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
-            border: "1px solid #b8b2a4",
+            border: "1px solid #b9c6e0",
             padding: "56px 64px",
-            color: "#34332f",
+            color: "#12103f",
           }}
         >
           {corner({ top: -2, left: -2 })}
           {corner({ top: -2, right: -2 })}
           {corner({ bottom: -2, left: -2 })}
           {corner({ bottom: -2, right: -2 })}
-          <div style={{ fontSize: 20, letterSpacing: 6, color: "#8c806d" }}>ARCHIVE No.001 — PORTFOLIO</div>
+          <div style={{ fontSize: 20, letterSpacing: 6, color: "#1a1292" }}>ARCHIVE No.001 — PORTFOLIO</div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 108, letterSpacing: 18, lineHeight: 1 }}>CREATIVE</div>
             <div style={{ fontSize: 108, letterSpacing: 18, lineHeight: 1.05 }}>ARCHIVE</div>
-            <div style={{ width: 420, height: 1, background: "#34332f", marginTop: 28 }} />
-            <div style={{ fontSize: 30, marginTop: 24, fontStyle: "italic", color: "#77746b" }}>{site.tagline}</div>
+            <div style={{ width: 420, height: 1, background: "#0080ff", marginTop: 28 }} />
+            <div style={{ fontSize: 30, marginTop: 24, fontStyle: "italic", color: "#545c80" }}>{site.tagline}</div>
           </div>
-          <div style={{ display: "flex", justifyContent: "space-between", fontSize: 20, letterSpacing: 5, color: "#77746b" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", fontSize: 20, letterSpacing: 5, color: "#545c80" }}>
             <span>{site.author.toUpperCase()}</span>
-            <span style={{ color: "#4e9994" }}>UNITY · BLENDER · C#</span>
+            <span style={{ color: "#0080ff" }}>UNITY · BLENDER · C#</span>
           </div>
         </div>
       </div>

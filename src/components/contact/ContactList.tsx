@@ -31,9 +31,9 @@ export function ContactList() {
       </Reveal>
 
       <Reveal delay={0.1}>
-        <Frame className="bg-paper">
+        <Frame className="bg-surface">
           <div className="flex items-center justify-between border-b border-line px-5 py-2.5">
-            <span className="text-label text-antique">CHANNELS</span>
+            <span className="text-label text-indigo">CHANNELS</span>
             <span className="font-mono text-[0.6875rem] text-muted">
               {String(contactChannels.filter((c) => c.value).length).padStart(2, "0")} / {String(contactChannels.length).padStart(2, "0")} ACTIVE
             </span>
@@ -43,7 +43,7 @@ export function ContactList() {
               const Icon = icons[channel.key] ?? Mail;
               const content = (
                 <>
-                  <Icon aria-hidden className="size-4 shrink-0 text-antique" strokeWidth={1.25} />
+                  <Icon aria-hidden className="size-4 shrink-0 text-indigo" strokeWidth={1.25} />
                   <span className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-6">
                     <span className="text-label w-32 shrink-0">{channel.label}</span>
                     <span className={cn("truncate text-sm", !channel.value && "text-muted")}>
@@ -64,7 +64,7 @@ export function ContactList() {
                       href={channel.href}
                       target={channel.href.startsWith("http") ? "_blank" : undefined}
                       rel={channel.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                      className="group flex min-h-16 items-center gap-4 px-5 py-4 transition-colors hover:bg-stone/60"
+                      className="group flex min-h-16 items-center gap-4 px-5 py-4 transition-colors hover:bg-subtle/60"
                     >
                       {content}
                     </a>

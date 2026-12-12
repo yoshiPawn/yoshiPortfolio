@@ -29,8 +29,8 @@ export function SectionHeading({
   return (
     <div className={cn("mb-10 md:mb-14", className)}>
       <Reveal className="flex flex-wrap items-end gap-x-6 gap-y-2">
-        <span className={cn("text-label", holo ? "text-cyan" : "text-antique")}>{index}</span>
-        <Heading id={id} className={cn("text-display text-3xl md:text-4xl", holo ? "text-holo-text" : "text-charcoal")}>
+        <span className={cn("text-label", holo ? "text-aqua" : "text-indigo")}>{index}</span>
+        <Heading id={id} className={cn("text-display text-3xl md:text-4xl", holo ? "text-holo-text" : "text-ink")}>
           {title}
         </Heading>
         <span className={cn("font-mincho text-sm tracking-[0.2em]", holo ? "text-holo-dim" : "text-muted")}>

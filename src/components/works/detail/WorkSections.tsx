@@ -68,8 +68,8 @@ function Overview({ work }: { work: Work }) {
       </Reveal>
       {work.purpose && (
         <Reveal delay={0.1}>
-          <Frame className="bg-paper px-6 py-6">
-            <p className="text-label text-teal">PURPOSE — 制作目的</p>
+          <Frame className="bg-surface px-6 py-6">
+            <p className="text-label text-indigo">PURPOSE — 制作目的</p>
             <p className="prose-ja mt-3">{work.purpose}</p>
           </Frame>
         </Reveal>
@@ -83,13 +83,13 @@ function Process({ work }: { work: Work }) {
     <ol className="relative border-l border-line pl-8 md:pl-12">
       {work.process.map((step, i) => (
         <Reveal as="li" key={step.title} delay={0.05 * i} className="relative pb-12 last:pb-0">
-          <span aria-hidden className="absolute -left-[2.3rem] top-1.5 size-2.5 rotate-45 border border-teal bg-paper md:-left-[3.3rem]" />
-          <p className="text-label text-teal">STEP {pad(i + 1)}</p>
+          <span aria-hidden className="absolute -left-[2.3rem] top-1.5 size-2.5 rotate-45 border border-azure bg-surface md:-left-[3.3rem]" />
+          <p className="text-label text-indigo">STEP {pad(i + 1)}</p>
           <h3 className="mt-2 font-mincho text-xl tracking-[0.1em]">{step.title}</h3>
-          <p className="prose-ja mt-3 max-w-2xl text-charcoal/85">{step.description}</p>
+          <p className="prose-ja mt-3 max-w-2xl text-ink/85">{step.description}</p>
           {step.image && (
-            <Frame as="figure" className="mt-5 max-w-2xl bg-paper p-2">
-              <div className="relative aspect-[16/10] bg-charcoal/90">
+            <Frame as="figure" className="mt-5 max-w-2xl bg-surface p-2">
+              <div className="relative aspect-[16/10] bg-holo-deep">
                 <Image src={step.image.src} alt={step.image.alt} fill sizes="(min-width: 768px) 42rem, 100vw" className="object-contain" />
               </div>
             </Frame>
@@ -105,7 +105,7 @@ function Videos({ work }: { work: Work }) {
     <div className="grid gap-8 lg:grid-cols-2">
       {work.videos.map((v) => (
         <Reveal key={v.src}>
-          <Frame as="figure" className="bg-paper p-2">
+          <Frame as="figure" className="bg-surface p-2">
             <video
               controls
               playsInline
@@ -118,7 +118,7 @@ function Videos({ work }: { work: Work }) {
               お使いのブラウザでは動画を再生できません。
             </video>
             <figcaption className="px-1 pt-2">
-              <span className="text-label text-antique">{v.title}</span>
+              <span className="text-label text-indigo">{v.title}</span>
               {v.caption && <span className="mt-1 block text-sm text-muted">{v.caption}</span>}
             </figcaption>
           </Frame>
@@ -132,10 +132,10 @@ function Highlights({ work }: { work: Work }) {
   return (
     <ul className="grid gap-px border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
       {work.highlights.map((h, i) => (
-        <Reveal as="li" key={h.title} delay={0.06 * i} className="flex flex-col bg-paper px-6 py-7">
-          <span className="font-mono text-[0.6875rem] text-teal">T-{pad(i + 1)}</span>
+        <Reveal as="li" key={h.title} delay={0.06 * i} className="flex flex-col bg-surface px-6 py-7">
+          <span className="font-mono text-[0.6875rem] text-indigo">T-{pad(i + 1)}</span>
           <h3 className="mt-3 font-mincho text-lg tracking-[0.06em]">{h.title}</h3>
-          <p className="mt-3 text-sm leading-[1.95] text-charcoal/85">{h.description}</p>
+          <p className="mt-3 text-sm leading-[1.95] text-ink/85">{h.description}</p>
         </Reveal>
       ))}
     </ul>
@@ -147,13 +147,13 @@ function Challenges({ work }: { work: Work }) {
     <ul className="space-y-6">
       {work.challenges.map((c, i) => (
         <Reveal as="li" key={c.problem}>
-          <Frame className="grid bg-paper md:grid-cols-2">
+          <Frame className="grid bg-surface md:grid-cols-2">
             <div className="border-b border-line px-6 py-6 md:border-b-0 md:border-r">
-              <p className="text-label text-rose">ISSUE {pad(i + 1)} — 課題</p>
+              <p className="text-label text-indigo">ISSUE {pad(i + 1)} — 課題</p>
               <p className="prose-ja mt-3">{c.problem}</p>
             </div>
             <div className="px-6 py-6">
-              <p className="text-label text-teal">SOLUTION — 解決方法</p>
+              <p className="text-label text-indigo">SOLUTION — 解決方法</p>
               <p className="prose-ja mt-3">{c.solution}</p>
             </div>
           </Frame>
@@ -166,10 +166,10 @@ function Challenges({ work }: { work: Work }) {
 function PendingRecords({ items }: { items: string[] }) {
   return (
     <Reveal className="mt-24">
-      <Frame className="border-dashed bg-paper/70 px-6 py-6 md:px-8">
+      <Frame className="border-dashed bg-surface/70 px-6 py-6 md:px-8">
         <div className="flex flex-wrap items-center gap-3">
-          <CircleDashed aria-hidden className="size-4 text-antique" strokeWidth={1.25} />
-          <p className="text-label text-antique">PENDING RECORDS — 未登録データ</p>
+          <CircleDashed aria-hidden className="size-4 text-indigo" strokeWidth={1.25} />
+          <p className="text-label text-indigo">PENDING RECORDS — 未登録データ</p>
         </div>
         <p className="mt-3 text-sm text-muted">以下の情報は現在準備中です。素材がそろいしだい追加します。</p>
         <ul className="mt-4 flex flex-wrap gap-2">
@@ -192,17 +192,17 @@ function WorkPager({ slug }: { slug: string }) {
     { dir: "NEXT", work: adjacent.next, icon: ArrowRight },
   ];
   return (
-    <nav aria-label="前後の作品" className="border-t border-line bg-ivory">
+    <nav aria-label="前後の作品" className="border-t border-line bg-canvas">
       <div className="mx-auto grid max-w-7xl md:grid-cols-2">
         {items.map(({ dir, work, icon: Icon }, i) => (
           <Link
             key={dir}
             href={`/works/${work.slug}`}
-            className={`group flex min-h-32 flex-col justify-center gap-2 px-5 py-8 transition-colors hover:bg-stone/60 md:px-10 ${
+            className={`group flex min-h-32 flex-col justify-center gap-2 px-5 py-8 transition-colors hover:bg-subtle/60 md:px-10 ${
               i === 1 ? "border-t border-line md:items-end md:border-l md:border-t-0 md:text-right" : ""
             }`}
           >
-            <span className="text-label flex items-center gap-2 text-antique">
+            <span className="text-label flex items-center gap-2 text-indigo">
               {i === 0 && <Icon aria-hidden className="size-3.5 transition-transform group-hover:-translate-x-1" strokeWidth={1.25} />}
               {dir} — {work.id}
               {i === 1 && <Icon aria-hidden className="size-3.5 transition-transform group-hover:translate-x-1" strokeWidth={1.25} />}

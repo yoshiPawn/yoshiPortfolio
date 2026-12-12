@@ -14,7 +14,7 @@ export function DetailVisual({ children }: { children: React.ReactNode }) {
       {children}
       <motion.span
         aria-hidden
-        className="pointer-events-none absolute inset-x-2 h-px bg-cyan/60 shadow-[0_0_8px_rgba(105,191,192,0.6)]"
+        className="pointer-events-none absolute inset-x-2 h-px bg-aqua/60 shadow-[0_0_8px_rgba(0,237,255,0.6)]"
         initial={{ top: "2%", opacity: 0 }}
         animate={{ top: ["2%", "92%"], opacity: [0, 0.8, 0] }}
         transition={{ duration: 2.2, delay: 0.6, ease: "easeInOut" }}

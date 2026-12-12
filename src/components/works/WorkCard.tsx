@@ -23,12 +23,12 @@ export function WorkCard({ work, index, size = "default", sizes, headingLevel: H
   return (
     <Link
       href={`/works/${work.slug}`}
-      className="group flex h-full flex-col bg-paper outline-offset-4 transition-colors duration-300"
+      className="group flex h-full flex-col bg-surface outline-offset-4 transition-colors duration-300"
     >
-      <Frame className="flex h-full flex-col border-line transition-colors duration-300 group-hover:border-charcoal group-focus-visible:border-charcoal">
+      <Frame className="flex h-full flex-col border-line transition-colors duration-300 group-hover:border-indigo group-focus-visible:border-indigo">
         {/* Header bar */}
         <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
-          <span className="font-mono text-[0.6875rem] text-antique">{String(index).padStart(2, "0")}</span>
+          <span className="font-mono text-[0.6875rem] text-indigo">{String(index).padStart(2, "0")}</span>
           <span className="text-label text-muted">
             {category.code} — {work.id}
           </span>
@@ -37,7 +37,7 @@ export function WorkCard({ work, index, size = "default", sizes, headingLevel: H
         {/* Image */}
         <div
           className={cn(
-            "relative w-full overflow-hidden bg-stone",
+            "relative w-full overflow-hidden bg-subtle",
             size === "large" ? "aspect-[4/3] lg:aspect-auto lg:min-h-[26rem] lg:flex-1" : "aspect-[16/10]",
           )}
         >
@@ -48,7 +48,7 @@ export function WorkCard({ work, index, size = "default", sizes, headingLevel: H
           />
           <span
             aria-hidden
-            className="absolute right-3 top-3 flex size-8 items-center justify-center bg-paper/90 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+            className="absolute right-3 top-3 flex size-8 items-center justify-center bg-surface/90 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           >
             <ArrowUpRight className="size-4" strokeWidth={1.25} />
           </span>
@@ -56,7 +56,7 @@ export function WorkCard({ work, index, size = "default", sizes, headingLevel: H
 
         {/* Body */}
         <div className={cn("flex flex-col px-4 pb-5 pt-4", size !== "large" && "flex-1")}>
-          <p className="text-label text-antique">{category.label}</p>
+          <p className="text-label text-indigo">{category.label}</p>
           <Heading className={cn("text-display mt-2 tracking-[0.14em]", size === "large" ? "text-2xl md:text-3xl" : "text-xl")}>
             {work.title}
           </Heading>
@@ -69,9 +69,9 @@ export function WorkCard({ work, index, size = "default", sizes, headingLevel: H
               size === "large" ? "mt-4" : "mt-auto",
             )}
           >
-            <dt className="text-antique">YEAR</dt>
+            <dt className="text-indigo">YEAR</dt>
             <dd className={work.year ? "" : "text-muted"}>{work.year ?? UNSET}</dd>
-            <dt className="text-antique">TOOLS</dt>
+            <dt className="text-indigo">TOOLS</dt>
             <dd>{work.software.join(" / ")}</dd>
           </dl>
         </div>

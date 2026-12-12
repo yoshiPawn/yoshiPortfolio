@@ -24,16 +24,16 @@ export function Gateway() {
     <section aria-label="ページへのリンク" className="surface-paper border-t border-line">
       <div className="mx-auto grid max-w-7xl gap-px bg-line px-0 md:grid-cols-2">
         {gates.map((g, i) => (
-          <Reveal key={g.href} delay={0.1 * i} className="bg-ivory">
+          <Reveal key={g.href} delay={0.1 * i} className="bg-canvas">
             <Link
               href={g.href}
-              className="group relative flex min-h-72 flex-col justify-between overflow-hidden px-5 py-12 transition-colors duration-500 hover:text-ivory md:px-10 md:py-16"
+              className="group relative flex min-h-72 flex-col justify-between overflow-hidden px-5 py-12 transition-colors duration-500 hover:text-surface md:px-10 md:py-16"
             >
               <span
                 aria-hidden
-                className="absolute inset-0 origin-bottom scale-y-0 bg-charcoal transition-transform duration-700 ease-[var(--ease-archive)] group-hover:scale-y-100"
+                className="absolute inset-0 origin-bottom scale-y-0 bg-indigo transition-transform duration-700 ease-[var(--ease-archive)] group-hover:scale-y-100"
               />
-              <span className="text-label relative text-antique">{g.index}</span>
+              <span className="text-label relative text-indigo transition-colors duration-500 group-hover:text-aqua">{g.index}</span>
               <span className="relative mt-10 block">
                 <span className="text-display block text-5xl md:text-6xl">{g.title}</span>
                 <span className="mt-3 block font-mincho text-sm tracking-[0.2em] opacity-70">{g.titleJa}</span>

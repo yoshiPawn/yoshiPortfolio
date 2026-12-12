@@ -16,7 +16,7 @@ export function Introduction() {
       <SectionHeading id="intro-title" index="01" title="Introduction" titleJa="はじめに" />
       <div className="grid gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16">
         <Reveal variant="fade">
-          <Frame as="figure" className="bg-paper p-3">
+          <Frame as="figure" className="bg-surface p-3">
             <div className="surface-grid relative aspect-[4/5] w-full overflow-hidden">
               <Image
                 src={profile.avatar.src}
@@ -41,7 +41,7 @@ export function Introduction() {
               電気工学科の学生です。
             </p>
           </Reveal>
-          <Reveal delay={0.1} className="prose-ja mt-8 text-charcoal/90">
+          <Reveal delay={0.1} className="prose-ja mt-8 text-ink/90">
             {profile.intro.map((p) => (
               <p key={p}>{p}</p>
             ))}
@@ -50,7 +50,7 @@ export function Introduction() {
             <dl className="mt-10 border-t border-line">
               {rows.map(([k, v]) => (
                 <div key={k} className="grid grid-cols-[8.5rem_1fr] items-baseline border-b border-line py-3">
-                  <dt className="text-label text-antique">{k}</dt>
+                  <dt className="text-label text-indigo">{k}</dt>
                   <dd className="text-sm">{v}</dd>
                 </div>
               ))}

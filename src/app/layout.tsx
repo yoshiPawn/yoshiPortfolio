@@ -59,7 +59,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#eae7dc",
+  themeColor: "#eef3fb",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -72,7 +72,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
-          className="text-label sr-only z-[60] bg-charcoal px-4 py-3 text-ivory focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          className="text-label sr-only z-[60] bg-indigo px-4 py-3 text-surface focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
         >
           本文へスキップ
         </a>

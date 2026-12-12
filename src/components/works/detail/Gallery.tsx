@@ -29,8 +29,8 @@ export function Gallery({ images }: { images: MediaImage[] }) {
               className="group block w-full text-left"
               aria-label={`${img.caption ?? img.alt} を拡大表示`}
             >
-              <Frame as="figure" className="bg-paper p-2 transition-colors group-hover:border-teal">
-                <div className="relative aspect-[4/3] overflow-hidden bg-charcoal/90">
+              <Frame as="figure" className="bg-surface p-2 transition-colors group-hover:border-azure">
+                <div className="relative aspect-[4/3] overflow-hidden bg-holo-deep">
                   <Image
                     src={img.src}
                     alt={img.alt}
@@ -38,13 +38,13 @@ export function Gallery({ images }: { images: MediaImage[] }) {
                     sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"
                     className="object-contain transition-transform duration-700 group-hover:scale-[1.03]"
                   />
-                  <span aria-hidden className="absolute right-2 top-2 flex size-7 items-center justify-center bg-paper/90 opacity-0 transition-opacity group-hover:opacity-100">
+                  <span aria-hidden className="absolute right-2 top-2 flex size-7 items-center justify-center bg-surface/90 opacity-0 transition-opacity group-hover:opacity-100">
                     <Maximize2 className="size-3.5" strokeWidth={1.25} />
                   </span>
                 </div>
                 <figcaption className="flex items-baseline justify-between gap-3 px-1 pt-2">
                   <span className="text-sm">{img.caption ?? img.alt}</span>
-                  <span className="font-mono text-[0.625rem] text-antique">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-mono text-[0.625rem] text-indigo">{String(i + 1).padStart(2, "0")}</span>
                 </figcaption>
               </Frame>
             </button>
@@ -64,14 +64,14 @@ export function Gallery({ images }: { images: MediaImage[] }) {
       >
         {current && (
           <figure className="flex flex-col">
-            <div className="flex items-center justify-between border-b border-cyan/20 px-4 py-2">
-              <span className="text-label text-cyan">
+            <div className="flex items-center justify-between border-b border-aqua/20 px-4 py-2">
+              <span className="text-label text-aqua">
                 IMAGE {String(index + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
               </span>
               <button
                 type="button"
                 onClick={() => dialogRef.current?.close()}
-                className="flex size-10 items-center justify-center text-holo-dim hover:text-cyan"
+                className="flex size-10 items-center justify-center text-holo-dim hover:text-aqua"
                 aria-label="閉じる"
               >
                 <X className="size-5" strokeWidth={1.25} />
@@ -80,11 +80,11 @@ export function Gallery({ images }: { images: MediaImage[] }) {
             <div className="relative h-[70dvh] w-full">
               <Image src={current.src} alt={current.alt} fill sizes="96vw" className="object-contain" />
             </div>
-            <figcaption className="flex items-center justify-between gap-4 border-t border-cyan/20 px-4 py-2">
+            <figcaption className="flex items-center justify-between gap-4 border-t border-aqua/20 px-4 py-2">
               <button
                 type="button"
                 onClick={() => step(-1)}
-                className="flex size-10 items-center justify-center text-holo-dim hover:text-cyan disabled:opacity-30"
+                className="flex size-10 items-center justify-center text-holo-dim hover:text-aqua disabled:opacity-30"
                 aria-label="前の画像"
                 disabled={images.length < 2}
               >
@@ -94,7 +94,7 @@ export function Gallery({ images }: { images: MediaImage[] }) {
               <button
                 type="button"
                 onClick={() => step(1)}
-                className="flex size-10 items-center justify-center text-holo-dim hover:text-cyan disabled:opacity-30"
+                className="flex size-10 items-center justify-center text-holo-dim hover:text-aqua disabled:opacity-30"
                 aria-label="次の画像"
                 disabled={images.length < 2}
               >

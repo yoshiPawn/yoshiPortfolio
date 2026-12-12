@@ -16,7 +16,7 @@ export function PageHeader({ index, title, titleJa, description, surface = "pape
     <header className={cn("border-b border-line", surface === "paper" ? "surface-paper" : "surface-grid")}>
       <div className="mx-auto max-w-7xl px-5 pb-12 pt-14 md:px-10 md:pb-16 md:pt-24">
         <Reveal>
-          <p className="text-label text-antique">
+          <p className="text-label text-indigo">
             ARCHIVE <span aria-hidden>/</span> {index}
           </p>
           <h1 className="text-display mt-5 text-5xl md:text-7xl">{title}</h1>

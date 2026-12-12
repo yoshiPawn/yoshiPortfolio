@@ -72,14 +72,14 @@ export function WorksBrowser({ works, categories }: WorksBrowserProps) {
               onClick={() => select(tab.key)}
               className={cn(
                 "group relative flex min-h-20 flex-col items-start justify-between gap-2 border-b border-r border-line px-4 py-3 text-left transition-colors duration-300",
-                active ? "bg-charcoal text-ivory" : "bg-paper text-charcoal hover:bg-stone/60",
+                active ? "bg-indigo text-surface" : "bg-surface text-ink hover:bg-subtle/60",
               )}
             >
               <span className="flex w-full items-center justify-between">
-                <span className={cn("font-mono text-[0.625rem]", active ? "text-ivory/60" : "text-antique")}>
+                <span className={cn("font-mono text-[0.625rem]", active ? "text-surface/60" : "text-indigo")}>
                   {String(i).padStart(2, "0")}
                 </span>
-                <span className={cn("font-mono text-[0.6875rem]", active ? "text-ivory/80" : "text-muted")}>
+                <span className={cn("font-mono text-[0.6875rem]", active ? "text-surface/80" : "text-muted")}>
                   [{String(tab.count).padStart(2, "0")}]
                 </span>
               </span>
@@ -88,12 +88,12 @@ export function WorksBrowser({ works, categories }: WorksBrowserProps) {
                   aria-hidden
                   className={cn(
                     "size-1.5 rotate-45 transition-colors",
-                    active ? "bg-rose" : "border border-line group-hover:border-charcoal",
+                    active ? "bg-aqua" : "border border-line group-hover:border-indigo",
                   )}
                 />
                 <span className="text-label text-[0.75rem]">{tab.label}</span>
               </span>
-              <span className={cn("pl-4 font-mincho text-xs", active ? "text-ivory/70" : "text-muted")}>{tab.labelJa}</span>
+              <span className={cn("pl-4 font-mincho text-xs", active ? "text-surface/70" : "text-muted")}>{tab.labelJa}</span>
             </button>
           );
         })}
@@ -102,7 +102,7 @@ export function WorksBrowser({ works, categories }: WorksBrowserProps) {
       {/* Status line */}
       <div className="mt-6 flex flex-wrap items-baseline justify-between gap-3 border-b border-line pb-3">
         <p className="text-sm text-muted">{activeCategory ? activeCategory.description : "すべてのカテゴリーの作品を表示しています。"}</p>
-        <p className="text-label text-antique" aria-live="polite">
+        <p className="text-label text-indigo" aria-live="polite">
           SHOWING {String(visible.length).padStart(2, "0")} / {String(works.length).padStart(2, "0")} RECORDS
         </p>
       </div>
@@ -127,8 +127,8 @@ export function WorksBrowser({ works, categories }: WorksBrowserProps) {
       ) : (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-10">
           <Frame className="surface-grid flex flex-col items-center gap-4 px-6 py-20 text-center">
-            <FolderOpen aria-hidden className="size-6 text-antique" strokeWidth={1} />
-            <p className="text-label text-antique">NO RECORDS — {activeCategory?.label}</p>
+            <FolderOpen aria-hidden className="size-6 text-indigo" strokeWidth={1} />
+            <p className="text-label text-indigo">NO RECORDS — {activeCategory?.label}</p>
             <p className="font-mincho text-lg">このカテゴリーの作品は準備中です。</p>
             <p className="max-w-md text-sm text-muted">制作が進みしだい、ここに追加していきます。</p>
           </Frame>

@@ -2,30 +2,37 @@
 
 /* ==========================================================================
    CREATIVE ARCHIVE — Design tokens
-   A. Classic (ivory / serif)  B. Industrial (white / grid)  C. Holographic (teal)
+   A. Classic (pale / serif)  B. Industrial (white / grid)  C. Holographic (indigo)
+
+   Brand palette: everything else is derived from these four colors.
+     indigo #1A1292 · azure #0080FF · aqua #00EDFF · ice #8EFBFF
+   Use rules:
+     - Text on light surfaces: ink / indigo / muted (azure only for large or
+       decorative elements — it is too light for small text on white).
+     - aqua / ice: on dark (indigo) surfaces only.
    ========================================================================== */
 
 @theme {
-  /* Base palette */
-  --color-ivory: #eae7dc;
-  --color-stone: #dcd8cb;
-  --color-paper: #f4f3ef;
-  --color-charcoal: #34332f;
-  --color-antique: #8c806d;
-  --color-muted: #77746b;
-  --color-line: #b8b2a4;
+  /* Brand */
+  --color-indigo: #1a1292;
+  --color-azure: #0080ff;
+  --color-aqua: #00edff;
+  --color-ice: #8efbff;
 
-  /* Accents (restricted use) */
-  --color-teal: #4e9994;
-  --color-cyan: #69bfc0;
-  --color-rose: #b66c79;
+  /* Light neutrals, tinted toward the brand blue */
+  --color-canvas: #eef3fb; /* page background */
+  --color-surface: #f8fafe; /* cards, panels */
+  --color-subtle: #dfe7f5; /* bands, hover fills */
+  --color-line: #b9c6e0; /* hairlines */
+  --color-ink: #12103f; /* body text (darkened indigo) */
+  --color-muted: #545c80; /* secondary text */
 
-  /* Holographic surfaces (work detail only) */
-  --color-holo-deep: #0c1a19;
-  --color-holo-base: #112321;
-  --color-holo-panel: #152d2a;
-  --color-holo-text: #d7e6e3;
-  --color-holo-dim: #8fb3ae;
+  /* Holographic surfaces (work detail): darkened indigo */
+  --color-holo-deep: #0a0838;
+  --color-holo-base: #100c5c;
+  --color-holo-panel: #1a1292;
+  --color-holo-text: #effeff;
+  --color-holo-dim: color-mix(in srgb, #8efbff 70%, #1a1292);
 
   /* Typography (variables are injected by next/font in layout.tsx) */
   --font-serif: var(--font-cormorant), "Shippori Mincho", serif;
@@ -46,8 +53,8 @@
   }
 
   body {
-    background-color: var(--color-ivory);
-    color: var(--color-charcoal);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
     font-family: var(--font-sans);
     font-feature-settings: "palt" 0;
     line-height: 1.9;
@@ -57,12 +64,12 @@
   }
 
   ::selection {
-    background-color: var(--color-charcoal);
-    color: var(--color-ivory);
+    background-color: var(--color-indigo);
+    color: var(--color-ice);
   }
 
   :focus-visible {
-    outline: 1px solid var(--color-charcoal);
+    outline: 1px solid var(--color-azure);
     outline-offset: 3px;
   }
 
@@ -93,11 +100,11 @@
 @layer components {
   /* Paper-like surface: faint grain + very light grid */
   .surface-paper {
-    background-color: var(--color-ivory);
+    background-color: var(--color-canvas);
     background-image:
-      radial-gradient(rgba(52, 51, 47, 0.035) 1px, transparent 1px),
-      linear-gradient(to right, rgba(140, 128, 109, 0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(140, 128, 109, 0.06) 1px, transparent 1px);
+      radial-gradient(rgba(26, 18, 146, 0.035) 1px, transparent 1px),
+      linear-gradient(to right, rgba(0, 128, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 128, 255, 0.06) 1px, transparent 1px);
     background-size:
       3px 3px,
       96px 96px,
@@ -106,20 +113,20 @@
 
   /* Industrial surface: white with a functional grid */
   .surface-grid {
-    background-color: var(--color-paper);
+    background-color: var(--color-surface);
     background-image:
-      linear-gradient(to right, rgba(184, 178, 164, 0.22) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(184, 178, 164, 0.22) 1px, transparent 1px);
+      linear-gradient(to right, rgba(185, 198, 224, 0.35) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(185, 198, 224, 0.35) 1px, transparent 1px);
     background-size: 48px 48px;
   }
 
-  /* Holographic surface: dark green with cyan hairline grid */
+  /* Holographic surface: deep indigo with aqua hairline grid */
   .surface-holo {
     background-color: var(--color-holo-deep);
     background-image:
-      linear-gradient(to right, rgba(105, 191, 192, 0.07) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(105, 191, 192, 0.07) 1px, transparent 1px),
-      radial-gradient(ellipse at 50% 35%, rgba(78, 153, 148, 0.22), transparent 65%);
+      linear-gradient(to right, rgba(0, 237, 255, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 237, 255, 0.07) 1px, transparent 1px),
+      radial-gradient(ellipse at 50% 35%, rgba(0, 128, 255, 0.28), transparent 65%);
     background-size:
       40px 40px,
       40px 40px,

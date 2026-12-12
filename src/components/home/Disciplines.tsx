@@ -51,23 +51,23 @@ export function Disciplines() {
         {disciplines.map((d, i) => {
           const Icon = d.icon;
           return (
-            <Reveal as="li" key={d.code} delay={0.08 * i} className="flex flex-col bg-ivory">
+            <Reveal as="li" key={d.code} delay={0.08 * i} className="flex flex-col bg-canvas">
               <div className="flex items-center justify-between border-b border-line px-6 py-3">
-                <span className="text-label text-antique">{d.code}</span>
+                <span className="text-label text-indigo">{d.code}</span>
                 <span className="text-label flex items-center gap-2 text-muted">
-                  <span aria-hidden className={`size-1.5 rounded-full ${d.status === "ACTIVE" ? "bg-teal" : "bg-antique"}`} />
+                  <span aria-hidden className={`size-1.5 rounded-full ${d.status === "ACTIVE" ? "bg-azure" : "bg-indigo"}`} />
                   {d.status}
                 </span>
               </div>
               <div className="flex flex-1 flex-col px-6 pb-7 pt-8">
-                <Icon aria-hidden className="size-6 text-antique" strokeWidth={1} />
+                <Icon aria-hidden className="size-6 text-indigo" strokeWidth={1} />
                 <h3 className="text-display mt-6 text-2xl tracking-[0.14em]">{d.title}</h3>
                 <p className="mt-1 font-mincho text-sm text-muted">{d.titleJa}</p>
-                <p className="text-label mt-5 text-antique">{d.tools}</p>
-                <p className="mt-3 text-sm leading-[1.95] text-charcoal/90">{d.body}</p>
+                <p className="text-label mt-5 text-indigo">{d.tools}</p>
+                <p className="mt-3 text-sm leading-[1.95] text-ink/90">{d.body}</p>
                 <Link
                   href={d.href}
-                  className="group mt-auto flex min-h-11 items-center justify-between border-t border-line pt-5 text-sm transition-colors hover:text-teal"
+                  className="group mt-auto flex min-h-11 items-center justify-between border-t border-line pt-5 text-sm transition-colors hover:text-azure"
                 >
                   <span>
                     {d.linkLabel}

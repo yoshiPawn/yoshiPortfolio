@@ -41,7 +41,7 @@ export function DrawLine({
   return (
     <motion.span
       aria-hidden
-      className={`block h-px origin-left ${tone === "holo" ? "bg-cyan/50" : "bg-line"} ${className ?? ""}`}
+      className={`block h-px origin-left ${tone === "holo" ? "bg-aqua/50" : "bg-line"} ${className ?? ""}`}
       initial={{ scaleX: 0 }}
       whileInView={{ scaleX: 1 }}
       viewport={viewportOnce}
